@@ -1,29 +1,42 @@
+// src/app/page.tsx
 import { Job } from "@/types";
-import Link from "next/link";
+import JobCard from "@/components/JobCard";
+import StatusFilter from "@/components/StatusFilter";
 
 export default function Dashboard() {
-  const mockJob: Job = {
-    id: "123-abc",
-    company: "Google",
-    position: "Frontend Engineer",
-    status: "Interviewing",
-    dateApplied: "2026-07-18"
-  }
+  // We will replace this with ReactQuery fetching in Week 2
+  const mockJobs: Job[] = [
+    {
+      id: "1",
+      company: "Google",
+      position: "Frontend Engineer",
+      status: "Interviewing",
+      dateApplied: "2026-07-18",
+    },
+    {
+      id: "2",
+      company: "Vercel",
+      position: "React Developer",
+      status: "Pending",
+      dateApplied: "2026-07-20",
+    }
+  ];
+
   return (
     <main className="p-8">
-      <h1 className="text-3xl font-bold">Devtrack Dashboard</h1>
-      <Link href={`/job/${mockJob.id}`}>
-        <div className="border p-4 rounded-md shadow-sm max-w-sm">
-          <h2 className="text-xl font-semibold">{mockJob.position}</h2>
-          <h3 className="text-gray-600 text-lg mb-2">{mockJob.company}</h3>
-          <div className="flex justify-between items-center mt-4 text-sm">
-            <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full font-medium">
-              {mockJob.status}
-            </span>
-            <span className="text-gray-500">Applied: {mockJob.dateApplied}</span>
-          </div>
-        </div>
-      </Link>
+      <div className="flex justify-between items-center mb-6">
+        <h1 className="text-3xl font-bold">Your Applications</h1>
+      </div>
+
+      {/* Client Component */}
+      <StatusFilter />
+
+      {/* Server Components */}
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {mockJobs.map((job) => (
+          <JobCard key={job.id} job={job} />
+        ))}
+      </div>
     </main>
-  )
+  );
 }
