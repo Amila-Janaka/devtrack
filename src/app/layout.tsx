@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
+import QueryProvider from "@/components/QueryProvider";
 
 const inter = Inter({
   subsets: ["latin"]
@@ -28,13 +29,16 @@ export default function RootLayout({
             <Link href="/" className="text-gray-600 hover:text-black">
               Dashboard
             </Link>
-            {/* We will build the Add Job page later, but let's add the link now */}
-            <span className="text-gray-600 cursor-not-allowed">Add Job</span>
+            <Link href="/add-job" className="bg-black text-white px-4 py-2 rounded-md hover:bg-gray-800 transition-colors">
+              Add Job
+            </Link>
           </div>
         </nav>
-        <div className="max-w-5xl mx-auto mt-8">
-          {children}
-        </div>
+        <QueryProvider>
+          <div className="max-w-5xl mx-auto mt-8">
+            {children}
+          </div>
+        </QueryProvider>
       </body>
     </html>
   );
